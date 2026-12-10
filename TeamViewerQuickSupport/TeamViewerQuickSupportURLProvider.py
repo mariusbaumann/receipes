@@ -62,7 +62,9 @@ class TeamViewerQuickSupportURLProvider(Processor):
 
         try:
             # Step 1: GET the download page to capture Cloudflare cookies and live configId.
-            page_html = self._curl(["-c", cookie_jar, page_url])
+            # __tvDetection=skip bypasses the Mac/iPad detection interstitial, which
+            # otherwise returns a JS-only page without the configId.
+            page_html = self._curl(["-c", cookie_jar, f"{page_url}?__tvDetection=skip"])
 
             match = re.search(r'var\s+configId\s*=\s*["\']([^"\']+)["\']', page_html)
             if not match:
